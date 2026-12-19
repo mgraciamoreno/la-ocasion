@@ -14,6 +14,7 @@ function render() {
 
   renderAccess(screen, {
     experienceId,
+    heading: screen.dataset.accessHeading,
     ciphertextUrl: new URL("content.sealed.json", location.href),
     async onOpen(content, isCurrent) {
       if (!experience.module) throw new Error("Missing experience module");

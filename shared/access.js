@@ -1,9 +1,9 @@
 import { openContent } from "./content-crypto.js";
 
 /** Request the shared password and pass the unlocked data to the experience. */
-export function renderAccess(root, { experienceId, ciphertextUrl, onOpen }) {
+export function renderAccess(root, { experienceId, ciphertextUrl, onOpen, heading = "Una sorpresa para ti, Rachel" }) {
   root.innerHTML = `<form class="letter access">
-    <h1 class="letter__message">Una sorpresa para ti, Rachel</h1>
+    <h1 class="letter__message"></h1>
     <label for="password">Contraseña</label>
     <input id="password" type="password" autocomplete="current-password" required>
     <button type="submit">Abrir la carta</button>
@@ -11,6 +11,7 @@ export function renderAccess(root, { experienceId, ciphertextUrl, onOpen }) {
   </form>`;
 
   const form = root.querySelector("form");
+  form.querySelector("h1").textContent = heading;
   const input = form.querySelector("input");
   const submit = form.querySelector("button");
   const status = form.querySelector(".feedback");
